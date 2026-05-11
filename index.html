@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Flutuante VIP</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff007f;
+            --dark: rgba(10, 10, 10, 0.95);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Orbitron', sans-serif;
+            background: #222; /* Fundo simulando o jogo */
+        }
+
+        /* BOTÃO FLUTUANTE */
+        #floating-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--pink);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 20px var(--pink);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            color: white;
+            font-size: 12px;
+            text-shadow: 0 0 5px black;
+        }
+
+        /* PAINEL PRINCIPAL */
+        #main-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 320px;
+            height: 500px;
+            background: var(--dark);
+            border: 2px solid var(--pink);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 0, 127, 0.5);
+            z-index: 999;
+            transition: 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #main-panel.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .header {
+            background: var(--pink);
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .content {
+            padding: 15px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .section-title {
+            color: var(--pink);
+            font-size: 11px;
+            margin: 15px 0 8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #333;
+        }
+
+        .btn-mod {
+            width: 100%;
+            background: rgba(255, 0, 127, 0.1);
+            border: 1px solid var(--pink);
+            color: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .btn-mod.active {
+            background: var(--pink);
+            color: black;
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #444;
+            border-radius: 50%;
+        }
+
+        .btn-mod.active .dot {
+            background: white;
+        }
+
+        /* Estilização da barra de rolagem */
+        .content::-webkit-scrollbar { width: 4px; }
+        .content::-webkit-scrollbar-thumb { background: var(--pink); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Botão Flutuante que abre o menu -->
+    <div id="floating-btn" onclick="togglePanel()">MENU</div>
+
+    <!-- Painel que aparece e desaparece -->
+    <div id="main-panel">
+        <div class="header">
+            PINK MOD MENU v5
+            <span class="close-btn" onclick="togglePanel()">×</span>
+        </div>
+
+        <div class="content">
+            <div class="section-title">Aimbot / HS</div>
+            <button class="btn-mod" onclick="mod(this, 'HS PEITO')">HS 100% PEITO <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'AIMLOCK')">AIMLOCK <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'NO RECOIL')">NO RECOIL <div class="dot"></div></button>
+
+            <div class="section-title">Visual / ESP</div>
+            <button class="btn-mod" onclick="mod(this, 'ESP LINHA')">ESP LINHA <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'ESP SK')">ESP SK (ESQUELETO) <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'ESP DISTANCE')">ESP DISTÂNCIA <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'ANTENA')">ANTENA 100% <div class="dot"></div></button>
+
+            <div class="section-title">Movimento</div>
+            <button class="btn-mod" onclick="mod(this, 'SPEED')">CORRER RÁPIDO <div class="dot"></div></button>
+            <button class="btn-mod" onclick="mod(this, 'FLY')">FLY HACK (VOAR) <div class="dot"></div></button>
+        </div>
+
+        <div style="padding: 10px; text-align: center; font-size: 9px; color: #555;">
+            STATUS: SISTEMA ATIVO
+        </div>
+    </div>
+
+    <script>
+        function togglePanel() {
+            const panel = document.getElementById('main-panel');
+            panel.classList.toggle('active');
+        }
+
+        function mod(element, nome) {
+            element.classList.toggle('active');
+            const estaAtivo = element.classList.contains('active');
+            
+            // Log para você saber o que foi ativado
+            console.log("Função: " + nome + " | Status: " + (estaAtivo ? "ON" : "OFF"));
+            
+            if(nome === 'HS PEITO' && estaAtivo) {
+                alert("HS no Peito ativado no seu mapa!");
+            }
+        }
+    </script>
+</body>
+</html>
